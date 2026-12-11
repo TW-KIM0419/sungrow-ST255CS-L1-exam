@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ST255CS-2H 儲能系統 L1 技術人員認證考核系統</title>
+    <style>
+        :root {
+            --primary: #f15a24;
+            --primary-dark: #d04312;
+            --secondary: #1f4e78;
+            --bg: #f4f7f9;
+            --card-bg: #ffffff;
+            --text: #2c3e50;
+            --border: #dcdfe6;
+            --danger: #e74c3c;
+            --success: #27ae60;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 70px;
+        }
+
+        .no-copy {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        header {
+            background-color: var(--secondary);
+            color: #ffffff;
+            padding: 14px 0;
+            border-bottom: 4px solid var(--primary);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-title h2 {
+            font-size: 1.15rem;
+            line-height: 1.3;
+        }
+
+        .header-title p {
+            font-size: 0.75rem;
+            color: #bdc3c7;
+        }
+
+        .status-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .status-badge {
+            background-color: var(--primary);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+
+        .warning-badge {
+            background-color: var(--danger);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            display: none;
+        }
+
+        .main-container {
+            max-width: 1100px;
+            margin: 15px auto;
+            padding: 0 16px;
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .exam-area {
+            flex: 1;
+            width: 100%;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 16px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 80px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 18px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid var(--border);
+        }
+
+        .card.active {
+            border-left-color: var(--primary);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #7f8c8d;
+        }
+
+        .question-text {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+            color: #2c3e50;
+            line-height: 1.5;
+        }
+
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 12px 14px;
+            background: #fbfcfd;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s;
+            font-size: 0.95rem;
+        }
+
+        .option-label:hover {
+            background: #f0f4f8;
+        }
+
+        .option-label.selected {
+            background: #fff5f0;
+            border-color: var(--primary);
+        }
+
+        .option-label input {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .grid-nav {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+            margin: 12px 0;
+        }
+
+        .nav-btn {
+            background: #eef2f5;
+            border: 1px solid var(--border);
+            padding: 8px 0;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.85rem;
+            color: #333;
+        }
+
+        .nav-btn.answered {
+            background: #e1f0fa;
+            color: #2980b9;
+            border-color: #3498db;
+        }
+
+        .btn {
+            display: inline-block;
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 6px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            transition: background 0.2s, opacity 0.2s;
+        }
+
+        .btn:hover:not(:disabled) {
+            background-color: var(--primary-dark);
+        }
+
+        .btn:active:not(:disabled) {
+            transform: translateY(1px);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 4px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            font-size: 1rem;
+            background: #fff;
+            color: #333;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(241, 90, 36, 0.15);
+        }
+
+        .error-hint {
+            color: var(--danger);
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+            display: none;
+            font-weight: bold;
+            text-align: left;
+            background: #fdecea;
+            padding: 8px 10px;
+            border-radius: 5px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .modal-box {
+            background: white;
+            border-radius: 10px;
+            padding: 24px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+            margin: auto;
+        }
+
+        #lock-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #c0392b;
+            color: white;
+            z-index: 9999;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 24px;
+        }
+
+        .lock-status-box {
+            background: rgba(0, 0, 0, 0.22);
+            padding: 14px 20px;
+            border-radius: 8px;
+            margin-top: 12px;
+            font-size: 0.95rem;
+            max-width: 460px;
+            width: 100%;
+        }
+
+        @media (max-width: 820px) {
+            .main-container {
+                flex-direction: column-reverse;
+            }
+            .sidebar {
+                width: 100%;
+                position: static;
+                margin-bottom: 10px;
+            }
+            .grid-nav {
+                grid-template-columns: repeat(10, 1fr);
+            }
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .status-container {
+                width: 100%;
+                justify-content: space-between;
+                margin-top: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 違規鎖定畫面 -->
+<div id="lock-screen" class="no-copy">
+    <h1 style="font-size: 2rem; margin-bottom: 15px;">⚠️ 測驗已被強制終止</h1>
+    <p style="font-size: 1.05rem; max-width: 500px; margin-bottom: 16px; line-height: 1.6;">
+        系統偵測到您切換分頁或離開測驗視窗已達 3 次。為維持認證公平性，試卷已自動封鎖並提交作答紀錄。
+    </p>
+    <div id="lock-submit-status" class="lock-status-box">正在上傳作答紀錄至原廠系統...</div>
+</div>
+
+<header class="no-copy">
+    <div class="header-content">
+        <div class="header-title">
+            <h2>ST255CS-2H 儲能系統 L1 認證測驗</h2>
+            <p>原廠 50 題庫隨機抽 20 題 ｜ 70 分及格 ｜ 成績自動上傳</p>
+        </div>
+        <div class="status-container">
+            <div class="status-badge">時間：<span id="time-display">40:00</span></div>
+            <div class="warning-badge" id="warn-display">離開畫面：0 / 3</div>
+        </div>
+    </div>
+</header>
+
+<!-- 考生資料登錄彈窗 -->
+<div id="candidate-modal" class="modal" style="display: flex;">
+    <div class="modal-box">
+        <h3 style="color: var(--secondary); margin-bottom: 6px;">考生認證資料登錄</h3>
+        <p style="font-size: 0.82rem; color: #7f8c8d; margin-bottom: 14px;">
+            本測驗由 50 題標準題庫隨機抽取 20 題。測驗期間<strong>嚴禁切換分頁或縮小瀏覽器</strong>，違規達 3 次將自動強制交卷。
+        </p>
+
+        <div id="form-error" class="error-hint"></div>
+
+        <div class="form-group">
+            <label for="cand-name">中文全名 <span style="color:red;">*</span></label>
+            <input type="text" id="cand-name" placeholder="請輸入姓名" autocomplete="name">
+        </div>
+        <div class="form-group">
+            <label for="cand-company">公司 / 所屬單位名稱 <span style="color:red;">*</span></label>
+            <input type="text" id="cand-company" placeholder="例如：友達光電 / 泓德能源 / 維運協力商" autocomplete="organization">
+        </div>
+        <div class="form-group">
+            <label for="cand-title">部門 / 職稱 <span style="color:red;">*</span></label>
+            <input type="text" id="cand-title" placeholder="例如：電氣工程師 / 維運技術員" autocomplete="organization-title">
+        </div>
+        <div class="form-group">
+            <label for="cand-phone">手機聯絡電話 <span style="color:red;">*</span></label>
+            <input type="tel" id="cand-phone" placeholder="09xxxxxxxx" autocomplete="tel">
+        </div>
+        <div class="form-group">
+            <label for="cand-email">電子信箱 (證書核發通知) <span style="color:red;">*</span></label>
+            <input type="email" id="cand-email" placeholder="name@company.com" autocomplete="email">
+        </div>
+
+        <button type="button" class="btn" style="margin-top: 10px;" id="btn-start-exam">確認資料並開始測驗</button>
+    </div>
+</div>
+
+<!-- 主考場區域 -->
+<div class="main-container no-copy" id="exam-main-wrapper" style="display: none;">
+    <div class="exam-area" id="quiz-container"></div>
+
+    <aside class="sidebar">
+        <div style="margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 8px;">
+            <div style="font-size: 0.75rem; color: #7f8c8d;">應試人員</div>
+            <strong id="display-name" style="font-size: 1rem; color: var(--secondary);">-</strong>
+            <div id="display-comp" style="font-size: 0.75rem; color: #95a5a6;">-</div>
+        </div>
+        <h4 style="font-size: 0.9rem;">試題導航 (共 20 題)</h4>
+        <div class="grid-nav" id="grid-nav"></div>
+        <button type="button" class="btn" id="btn-submit-exam">繳交試卷並送出成績</button>
+    </aside>
+</div>
+
+<!-- 提交完成提示彈窗 -->
+<div id="finish-modal" class="modal no-copy">
+    <div class="modal-box">
+        <h2 id="finish-status-title" style="color: var(--secondary);">正在計算並上傳成績...</h2>
+        <div id="finish-score-badge" style="font-size: 2rem; font-weight: bold; margin: 12px 0; color: var(--primary);"></div>
+        <p id="finish-msg" style="margin: 14px 0; font-size: 0.9rem; color: #555; line-height: 1.5;">
+            請稍候，正在確認原廠系統寫入狀態...
+        </p>
+        <button type="button" class="btn" id="btn-retry-submit" style="display: none; margin-bottom: 10px;">重新送出成績</button>
+        <p style="font-size: 0.8rem; color: #95a5a6;">為維護題庫安全，考生端不提供試題檢視，請直接關閉視窗。</p>
+    </div>
+</div>
+
+<script>
+(function() {
+    // Google Apps Script Web App 部署網址
+    const DISPATCH_API_URL = "https://script.google.com/macros/s/AKfycbz8LPsRwijPGIQOLvnM1Vq52J2dmM640pXsEbuumPxa1F8HFP5pQqeRItdZX4FpfLMR/exec";
+
+    const QUESTIONS_PER_EXAM = 20;
+    const MAX_TAB_SWITCH = 3;
+
+    let sessionId = "";
+    let currentExamQuestions = [];
+    let userSelections = {};
+    let timerInterval = null;
+    let remainingSeconds = 40 * 60;
+    let tabSwitchCount = 0;
+    let isExamActive = false;
+    let isExamSubmitted = false;
+    let isSubmitting = false;
+    let lastBlurTimestamp = 0;
+    let lastSubmitPayload = null;
+
+    async function callApi(payload, retries) {
+        const maxRetries = typeof retries === "number" ? retries : 1;
+        let lastErr = null;
+        for (let attempt = 0; attempt <= maxRetries; attempt++) {
+            try {
+                const resp = await fetch(DISPATCH_API_URL, {
+                    method: "POST",
+                    redirect: "follow",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify(payload)
+                });
+                if (!resp.ok) {
+                    throw new Error("HTTP " + resp.status);
+                }
+                const data = await resp.json();
+                return data;
+            } catch (err) {
+                lastErr = err;
+                if (attempt < maxRetries) {
+                    await new Promise(function(r) { setTimeout(r, 800 * (attempt + 1)); });
+                }
+            }
+        }
+        throw lastErr;
+    }
+
+    function showFormError(msg) {
+        const errBox = document.getElementById("form-error");
+        if (!errBox) return;
+        errBox.innerText = "⚠️ " + msg;
+        errBox.style.display = "block";
+    }
+
+    function hideFormError() {
+        const errBox = document.getElementById("form-error");
+        if (errBox) errBox.style.display = "none";
+    }
+
+    function bindEvents() {
+        const startBtn = document.getElementById("btn-start-exam");
+        const submitBtn = document.getElementById("btn-submit-exam");
+        const retryBtn = document.getElementById("btn-retry-submit");
+
+        if (startBtn) {
+            startBtn.addEventListener("click", function(e) {
+                e.preventDefault();
+                startSecureExam();
+            });
+        }
+
+        if (submitBtn) {
+            submitBtn.addEventListener("click", function(e) {
+                e.preventDefault();
+                confirmSubmit();
+            });
+        }
+
+        if (retryBtn) {
+            retryBtn.addEventListener("click", function(e) {
+                e.preventDefault();
+                if (lastSubmitPayload) {
+                    dispatchSubmission(lastSubmitPayload, false);
+                }
+            });
+        }
+
+        const inputs = document.querySelectorAll("#candidate-modal input");
+        inputs.forEach(function(input) {
+            input.addEventListener("keydown", function(e) {
+                if (e.key === "Enter") {
+                    e.preventDefault();
+                    startSecureExam();
+                }
+            });
+        });
+    }
+
+    async function startSecureExam() {
+        const startBtn = document.getElementById("btn-start-exam");
+        const name = document.getElementById("cand-name").value.trim();
+        const comp = document.getElementById("cand-company").value.trim();
+        const title = document.getElementById("cand-title").value.trim();
+        const phone = document.getElementById("cand-phone").value.trim();
+        const email = document.getElementById("cand-email").value.trim();
+
+        if (!name || !comp || !title || !phone || !email) {
+            showFormError("請完整填寫所有必填欄位！");
+            return;
+        }
+        if (!/^09\d{8}$/.test(phone.replace(/[-\s]/g, ""))) {
+            showFormError("請輸入有效的台灣手機號碼（格式：09xxxxxxxx）。");
+            return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            showFormError("請輸入有效的電子信箱格式。");
+            return;
+        }
+
+        hideFormError();
+        if (document.activeElement && typeof document.activeElement.blur === "function") {
+            document.activeElement.blur();
+        }
+
+        startBtn.disabled = true;
+        startBtn.innerText = "正在驗證資格並產生試卷...";
+
+        try {
+            const res = await callApi({
+                action: "startExam",
+                candidate: { name: name, comp: comp, title: title, phone: phone, email: email }
+            }, 1);
+
+            if (!res || !res.ok) {
+                showFormError((res && res.error) ? res.error : "無法取得試卷，請稍後再試。");
+                startBtn.disabled = false;
+                startBtn.innerText = "確認資料並開始測驗";
+                return;
+            }
+
+            sessionId = res.sessionId;
+            currentExamQuestions = res.questions || [];
+
+            document.getElementById("display-name").innerText = name;
+            document.getElementById("display-comp").innerText = comp + " · " + title;
+            document.getElementById("candidate-modal").style.display = "none";
+            document.getElementById("exam-main-wrapper").style.display = "flex";
+
+            renderQuizUI();
+            isExamActive = true;
+            startExamTimer();
+            initAntiCheatEngine();
+            window.scrollTo(0, 0);
+        } catch (err) {
+            showFormError("連線原廠認證伺服器失敗，請確認網路狀態後重試。");
+            startBtn.disabled = false;
+            startBtn.innerText = "確認資料並開始測驗";
+        }
+    }
+
+    function renderQuizUI() {
+        const container = document.getElementById("quiz-container");
+        const gridNav = document.getElementById("grid-nav");
+        container.innerHTML = "";
+        gridNav.innerHTML = "";
+
+        currentExamQuestions.forEach(function(item, qIdx) {
+            const card = document.createElement("div");
+            card.className = "card";
+            card.id = "card-" + qIdx;
+
+            const headerDiv = document.createElement("div");
+            headerDiv.className = "card-header";
+            headerDiv.innerHTML = "<span>第 " + (qIdx + 1) + " 題 / 共 " + currentExamQuestions.length + " 題</span><span>分類：" + item.category + "</span>";
+
+            const qTextDiv = document.createElement("div");
+            qTextDiv.className = "question-text";
+            qTextDiv.innerText = item.question;
+
+            const optsGroup = document.createElement("div");
+            optsGroup.className = "options-group";
+
+            item.options.forEach(function(optText, optIdx) {
+                const label = document.createElement("label");
+                label.className = "option-label";
+                label.id = "lbl-" + qIdx + "-" + optIdx;
+
+                const radio = document.createElement("input");
+                radio.type = "radio";
+                radio.name = "opt_" + qIdx;
+                radio.value = optIdx;
+                radio.addEventListener("change", function() {
+                    selectAnswer(qIdx, optIdx);
+                });
+
+                const span = document.createElement("span");
+                span.innerText = String.fromCharCode(65 + optIdx) + ". " + optText;
+
+                label.appendChild(radio);
+                label.appendChild(span);
+                optsGroup.appendChild(label);
+            });
+
+            card.appendChild(headerDiv);
+            card.appendChild(qTextDiv);
+            card.appendChild(optsGroup);
+            container.appendChild(card);
+
+            const navBtn = document.createElement("button");
+            navBtn.type = "button";
+            navBtn.className = "nav-btn";
+            navBtn.id = "nav-" + qIdx;
+            navBtn.innerText = qIdx + 1;
+            navBtn.addEventListener("click", function() {
+                const targetCard = document.getElementById("card-" + qIdx);
+                if (targetCard) {
+                    targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+                }
+            });
+            gridNav.appendChild(navBtn);
+        });
+    }
+
+    function selectAnswer(qIdx, optIdx) {
+        userSelections[qIdx] = optIdx;
+
+        const navBtn = document.getElementById("nav-" + qIdx);
+        if (navBtn) navBtn.classList.add("answered");
+
+        const card = document.getElementById("card-" + qIdx);
+        if (card) {
+            card.classList.add("active");
+            card.querySelectorAll(".option-label").forEach(function(l) {
+                l.classList.remove("selected");
+            });
+        }
+
+        const activeLabel = document.getElementById("lbl-" + qIdx + "-" + optIdx);
+        if (activeLabel) activeLabel.classList.add("selected");
+    }
+
+    function startExamTimer() {
+        timerInterval = setInterval(function() {
+            if (remainingSeconds <= 0) {
+                clearInterval(timerInterval);
+                finalizeAndDispatch("時間到強制交卷", false);
+                return;
+            }
+            remainingSeconds--;
+            const m = Math.floor(remainingSeconds / 60);
+            const s = remainingSeconds % 60;
+            document.getElementById("time-display").innerText =
+                (m < 10 ? "0" + m : "" + m) + ":" + (s < 10 ? "0" + s : "" + s);
+        }, 1000);
+    }
+
+    function initAntiCheatEngine() {
+        document.addEventListener("contextmenu", function(e) {
+            if (isExamActive) e.preventDefault();
+        });
+        document.addEventListener("copy", function(e) {
+            if (isExamActive) e.preventDefault();
+        });
+
+        document.addEventListener("visibilitychange", function() {
+            if (!isExamActive || isExamSubmitted) return;
+            if (document.visibilityState === "hidden") {
+                const now = Date.now();
+                if (now - lastBlurTimestamp > 1500) {
+                    lastBlurTimestamp = now;
+                    triggerCheatWarning();
+                }
+            }
+        });
+
+        window.addEventListener("beforeunload", function(e) {
+            if (isExamActive && !isExamSubmitted) {
+                e.preventDefault();
+                e.returnValue = "";
+            }
+        });
+
+        window.addEventListener("keydown", function(e) {
+            if (!isExamActive) return;
+            if (
+                e.key === "F12" ||
+                e.key === "PrintScreen" ||
+                (e.ctrlKey && e.shiftKey && (e.key === "I" || e.key === "C" || e.key === "J")) ||
+                (e.ctrlKey && ["u", "U", "s", "S", "p", "P", "c", "C"].indexOf(e.key) !== -1)
+            ) {
+                e.preventDefault();
+                return false;
+            }
+        });
+    }
+
+    function triggerCheatWarning() {
+        if (isExamSubmitted) return;
+
+        tabSwitchCount++;
+        const warnBadge = document.getElementById("warn-display");
+        if (warnBadge) {
+            warnBadge.style.display = "inline-block";
+            warnBadge.innerText = "離開畫面：" + tabSwitchCount + " / " + MAX_TAB_SWITCH;
+        }
+
+        if (tabSwitchCount >= MAX_TAB_SWITCH) {
+            document.getElementById("lock-screen").style.display = "flex";
+            finalizeAndDispatch("違規離開考試視窗達上限 (作弊強制終止)", true);
+        }
+    }
+
+    function confirmSubmit() {
+        if (isSubmitting || isExamSubmitted) return;
+        const answeredCount = Object.keys(userSelections).length;
+        const total = currentExamQuestions.length || QUESTIONS_PER_EXAM;
+
+        if (answeredCount < total) {
+            const unans = total - answeredCount;
+            if (!window.confirm("您尚有 " + unans + " 題未作答，確定要現在交卷嗎？提交後無法修改。")) {
+                return;
+            }
+        } else {
+            if (!window.confirm("確定要提交試卷並上傳成績嗎？")) {
+                return;
+            }
+        }
+
+        finalizeAndDispatch("正常交卷", false);
+    }
+
+    function finalizeAndDispatch(submitType, isLockedOut) {
+        if (isExamSubmitted) return;
+        isExamSubmitted = true;
+        isExamActive = false;
+        clearInterval(timerInterval);
+
+        const submitBtn = document.getElementById("btn-submit-exam");
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.innerText = "成績上傳中...";
+        }
+
+        lastSubmitPayload = {
+            action: "submitExam",
+            sessionId: sessionId,
+            answers: userSelections,
+            cheatWarnings: tabSwitchCount,
+            submitType: submitType
+        };
+
+        if (!isLockedOut) {
+            const finishModal = document.getElementById("finish-modal");
+            if (finishModal) finishModal.style.display = "flex";
+        }
+
+        dispatchSubmission(lastSubmitPayload, isLockedOut);
+    }
+
+    async function dispatchSubmission(payload, isLockedOut) {
+        if (isSubmitting) return;
+        isSubmitting = true;
+
+        const titleEl = document.getElementById("finish-status-title");
+        const scoreEl = document.getElementById("finish-score-badge");
+        const msgEl = document.getElementById("finish-msg");
+        const retryBtn = document.getElementById("btn-retry-submit");
+        const lockStatusEl = document.getElementById("lock-submit-status");
+
+        if (retryBtn) retryBtn.style.display = "none";
+
+        try {
+            const res = await callApi(payload, 2);
+            if (!res || !res.ok) {
+                throw new Error((res && res.error) ? res.error : "後端寫入失敗");
+            }
+
+            if (isLockedOut) {
+                if (lockStatusEl) {
+                    lockStatusEl.innerText = "作答紀錄已上傳建檔（本次得分：" + res.score + " 分／違規終止）。";
+                }
+            } else {
+                if (scoreEl) {
+                    scoreEl.innerText = "測驗得分：" + res.score + " 分";
+                    scoreEl.style.color = res.isPassed ? "var(--success)" : "var(--danger)";
+                }
+                if (titleEl) {
+                    titleEl.innerText = res.isPassed
+                        ? "🎉 測驗通過 (符合 L1 認證資格)"
+                        : "測驗完成 (未達 70 分及格標準)";
+                    titleEl.style.color = res.isPassed ? "var(--success)" : "var(--danger)";
+                }
+                if (msgEl) {
+                    msgEl.innerText = res.isPassed
+                        ? "您的測驗成績已成功寫入原廠認證名冊，後續將由技術服務中心建檔並核發 L1 認證證書。"
+                        : "您的測驗成績已成功記錄。請複習 ST255CS-2H 技術手冊與調試 SOP 後再行安排補考。";
+                }
+            }
+        } catch (err) {
+            if (isLockedOut) {
+                if (lockStatusEl) {
+                    lockStatusEl.innerText = "紀錄上傳失敗（" + err.message + "），請截圖此畫面聯繫監考人員。";
+                }
+            } else {
+                if (titleEl) {
+                    titleEl.innerText = "⚠️ 成績上傳失敗";
+                    titleEl.style.color = "var(--danger)";
+                }
+                if (msgEl) {
+                    msgEl.innerText = "無法連線至原廠認證系統（" + err.message + "），請點擊下方按鈕重試，或截圖聯繫工程師。";
+                }
+                if (retryBtn) retryBtn.style.display = "inline-block";
+            }
+        } finally {
+            isSubmitting = false;
+        }
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", bindEvents);
+    } else {
+        bindEvents();
+    }
+})();
+</script>
+</body>
+</html>
